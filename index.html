@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ffd1dc,#fff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe Script',cursive;
+  text-align:center;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:25px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+  width:90%;
+  max-width:420px;
+}
+
+button{
+  background:#ff4d6d;
+  color:white;
+  border:none;
+  padding:14px 30px;
+  font-size:18px;
+  border-radius:30px;
+  cursor:pointer;
+  margin:10px;
+}
+
+h1{color:#d6336c;}
+.option{font-size:32px; cursor:pointer; margin:10px;}
+
+.love-letters span{
+  display:inline-block;
+  font-size:40px;
+  margin:10px;
+  cursor:pointer;
+  color:#ff4d6d;
+}
+
+.text-box{
+  margin-top:15px;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="card" id="screen1">
+  <button onclick="showScreen(2)">Click to Open ❤️</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="card" id="screen2" style="display:none;">
+  <h1>Will you be my Valentine? 💘</h1>
+  <button onclick="yesClick()">Yes ❤️</button>
+  <button onclick="noClick()">No 💔</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="card" id="screen3" style="display:none;">
+  <h1>Things I Love About You 💕</h1>
+
+  <div class="love-letters">
+    <span onclick="showText('L')">L</span>
+    <span onclick="showText('O')">O</span>
+    <span onclick="showText('V')">V</span>
+    <span onclick="showText('E')">E</span>
+  </div>
+
+  <div class="text-box" id="loveText"></div>
+
+  <button onclick="showScreen(4)">Next 💖</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="card" id="screen4" style="display:none;">
+  <h1>Finally I Want To 💝</h1>
+  <button onclick="showFinal()">🎁 Click Here</button>
+  <p id="finalText" style="margin-top:15px;"></p>
+</div>
+
+<script>
+function showScreen(num){
+  for(let i=1;i<=4;i++){
+    document.getElementById("screen"+i).style.display="none";
+  }
+  document.getElementById("screen"+num).style.display="block";
+}
+
+function yesClick(){
+  alert("Love ❤️");
+  showScreen(3);
+}
+
+function noClick(){
+  alert("I will see you 😠");
+}
+
+function showText(letter){
+  let text="";
+  if(letter==="L"){
+    text="The way you understand yourself that I’m feeling dull";
+  }
+  if(letter==="O"){
+    text="My love to you is same as this letter which has no ending";
+  }
+  if(letter==="V"){
+    text="We will be always together no matter what";
+  }
+  if(letter==="E"){
+    text="Either of us should never hurt ourselves in public";
+  }
+  document.getElementById("loveText").innerText=text;
+}
+
+function showFinal(){
+  document.getElementById("finalText").innerText =
+  "Yes I love you, with my whole heart I want to say I love you. This not because you said love you, the day we first met was the day I fixed myself that my love should be showered only to you. Maybe you might have a doubt how I have decided without confirmation – I have trust in me and my love. Here again, I love you ❤️";
+}
+</script>
+
+</body>
+</html>
